@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOTEKITAI Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1f2a44; --navy2:#2c3a5c; --red:#c8323c; --gold:#e3a72f;
+  --bg:#f5f3ee; --card:#ffffff; --ink:#1d2333; --muted:#6b7286; --line:#e4e1d8;
+  --ok:#2f8f5b; --warn:#d48a12; --bad:#c8323c;
+  --r:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Thai",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+a{color:var(--navy2)}
+button{font:inherit;cursor:pointer}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+.hbar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo b{font-size:19px;letter-spacing:.08em}
+.logo small{display:block;font-size:11px;opacity:.7;letter-spacing:.02em;margin-top:-3px}
+.drum{height:36px;padding:0 9px;border-radius:99px;background:var(--red);display:flex;align-items:center;gap:1px;border:3px solid var(--gold);font-size:16px;line-height:1}
+.sp{flex:1}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.12)}
+.pill.demo{background:var(--gold);color:var(--navy)}
+.ibtn{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;padding:7px 11px}
+.ibtn:hover{background:rgba(255,255,255,.22)}
+main{max-width:1100px;margin:auto;padding:20px 18px 60px}
+h1{font-size:24px;margin:4px 0 2px}
+h2{font-size:16px;margin:28px 0 10px;color:var(--navy2);display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.sub{color:var(--muted);margin:0 0 6px}
+/* this-week panel */
+.week{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px;margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.week .wk{background:rgba(255,255,255,.07);border-radius:10px;padding:12px 14px}
+.wk h4{margin:0 0 4px;font-size:12px;font-weight:500;color:var(--gold);letter-spacing:.03em}
+.wk p{margin:0;font-size:14px}
+.wk .dim{opacity:.6}
+.weekhead{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.weekhead b{font-size:18px}
+/* search */
+.search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;margin-top:18px}
+/* directory grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-decoration:none;color:inherit;display:flex;gap:12px;align-items:flex-start;transition:.15s}
+.card:hover{border-color:var(--navy2);transform:translateY(-1px);box-shadow:0 4px 14px rgba(31,42,68,.08)}
+.card .ic{font-size:22px;line-height:1;width:40px;height:40px;border-radius:10px;background:var(--bg);display:grid;place-items:center;flex:none}
+.card b{display:block;font-size:15px;}
+.card span{display:block;font-size:12.5px;color:var(--muted)}
+.card b .nw{display:inline;white-space:nowrap;font-size:inherit;color:inherit}
+.cnt{margin-left:auto;font-size:12px;color:var(--muted);background:var(--bg);border-radius:99px;padding:1px 9px;flex:none}
+.cnt.alert{background:#fde8e9;color:var(--bad)}
+/* section view */
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);font-size:14px}
+.shead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:8px 0 6px}
+.shead .ic{font-size:30px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.tools input{flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.item.flag{border-left:4px solid var(--bad)}
+.item.past{opacity:.6}
+.item h3{margin:0 0 6px;font-size:15.5px;padding-right:60px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:2px 10px;font-size:13.5px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.acts{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.acts button{border:0;background:var(--bg);border-radius:8px;width:28px;height:28px;font-size:13px}
+.chip{display:inline-block;font-size:12px;padding:1px 9px;border-radius:99px;background:var(--bg)}
+.chip.ok{background:#e3f3ea;color:var(--ok)}.chip.warn{background:#fdf1dc;color:#9a6408}.chip.bad{background:#fde8e9;color:var(--bad)}
+.bar{height:6px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.empty{padding:40px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.stat b{font-size:22px;display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.helper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px;font-size:14px}
+.helper .dates{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.helper .dates button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:4px 10px;font-size:13px}
+.helper .dates button.has{background:#e3f3ea;border-color:#bfe2cc;color:var(--ok)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(20,26,40,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.on{display:flex}
+@media(min-width:640px){.modal{align-items:center}}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px}
+@media(min-width:640px){.sheet{border-radius:18px}}
+.sheet h3{margin:0 0 14px}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+.f input,.f textarea,.f select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.f textarea{min-height:80px;resize:vertical}
+.f.chk label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px}
+.f.chk input{width:auto}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:60;display:none}
+.toast.on{display:block}
+.loading{opacity:.5;pointer-events:none}
+.note{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <a class="logo" href="#/"><div class="drum" aria-label="กลองและทรัมเป็ต">🥁🎺</div><div><b>KOTEKITAI</b><small>Hub · ศูนย์รวมข้อมูลทีม</small></div></a>
+    <div class="sp"></div>
+    <span id="mode" class="pill"></span>
+    <button class="ibtn" onclick="reload()" title="โหลดข้อมูลใหม่">⟳</button>
+    <button class="ibtn" onclick="openSettings()" title="ตั้งค่า">⚙</button>
+  </div>
+</header>
+<main id="app"></main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="msheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONFIG — วาง URL ของ Apps Script Web App ตรงนี้ (หรือใส่ผ่าน ⚙)
+   ========================================================= */
+const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbw62lUxc9cnTN2Fu8k9T-oe_pQal8ePbQJlci33tiivH9MqErRCyjgTcbqDR8DUGr5Ppg/exec';
+
+/* =========================================================
+   SECTIONS — แต่ละหัวข้อ = 1 แท็บใน Google Sheet
+   type: text | textarea | date | number | url | select | check
+   ========================================================= */
+const ST3 = ['ยังไม่เริ่ม','กำลังทำ','เสร็จแล้ว'];
+const GROUPS = [
+  {k:'week',  t:'ตารางประจำเสาร์'},
+  {k:'plan',  t:'แผนงาน & ไทม์ไลน์'},
+  {k:'people',t:'สมาชิก & ดูแลน้อง'},
+  {k:'gear',  t:'เครื่อง & โน้ตเพลง'},
+  {k:'more',  t:'สวดมนต์ & พื้นที่อื่น'},
+];
+const SECTIONS = [
+  /* ---- ตารางประจำเสาร์ ---- */
+  {key:'agenda', title:'รายละเอียด', sheet:'Agenda', g:'week', ic:'📋', t:'Agenda แต่ละเสาร์', d:'ทีมแผนงาน · วาระการซ้อมแต่ละเสาร์',
+   f:[{h:'Date',l:'วันเสาร์',t:'date',d:'วันเสาร์ที่ซ้อม',ex:'2026-12-12'},{h:'Time',l:'เวลา',d:'ช่วงเวลาของวาระนี้',ex:'13:00–14:00'},{h:'Details',l:'รายละเอียด',t:'textarea',d:'วาระ/สิ่งที่จะซ้อมหรือคุยในช่วงนี้',ex:'ซ้อมรวมเพลงที่ 1'},{h:'Owner',l:'ผู้รับผิดชอบ',d:'ชื่อเล่นของคนที่นำวาระนี้',ex:'พริม'}]},
+  {key:'pic', sheet:'TeachingPIC', g:'week', ic:'🧑‍🏫', t:'ผู้ดูแลการซ้อม\u200bแต่ละพาร์ท', d:'ใครดูแลการซ้อมพาร์ทไหนในแต่ละเสาร์',
+   f:[{h:'Date',l:'วันเสาร์',t:'date',d:'เสาร์ที่ดูแลการซ้อม',ex:'2026-12-12'},{h:'Leader',l:'ผู้ดูแล',d:'ชื่อเล่นพี่ที่ดูแลการซ้อมพาร์ทนี้',ex:'พี่ A'},{h:'Part',l:'พาร์ท',d:'พาร์ท/เครื่องที่ดูแล',ex:'กลองสแนร์'},{h:'Practice',l:'สิ่งที่ซ้อม',d:'เพลง/ท่อน/เทคนิคที่จะซ้อม',ex:'เพลงที่ 1 ท่อนต้น'},{h:'Notes',l:'หมายเหตุ',d:'',ex:''}]},
+  {key:'game', title:'หัวข้อ/เกม', sheet:'GameGuidance', g:'week', ic:'🎲', t:'กิจกรรม', d:'ทีมวารสาร · ทุกเสาร์ 15:30–15:45',
+   f:[{h:'Date',l:'วันเสาร์',t:'date',d:'เสาร์ที่จัดกิจกรรม (15:30–15:45)',ex:'2026-12-12'},{h:'Type',l:'ประเภท',t:'select',o:['เล่นเกม','เสริม คชน','เกม + คชน'],d:'เล่นเกม หรือเสริม คชน หรือทั้งสองอย่าง',ex:''},{h:'Activity',l:'หัวข้อ/เกม',d:'ชื่อเกม หรือหัวข้อ คชน',ex:'เกมจับคู่จังหวะ'},{h:'Facilitator',l:'ผู้นำกิจกรรม',d:'คนจากทีมวารสารที่นำกิจกรรม',ex:'ฟิก'},{h:'RefLink',l:'Ref',t:'url',d:'ลิงก์อ้างอิง (ฟิกเป็นคนหา ref)',ex:'https://...'},{h:'Notes',l:'หมายเหตุ',t:'textarea',d:'อุปกรณ์ที่ต้องเตรียม ฯลฯ',ex:''}]},
+  {key:'kchn', sheet:'GuidancePost', g:'week', ic:'📨', t:'ส่งคำชี้นำในห้อง LINE', d:'ทีมแผนงาน · ใครส่งคำชี้นำ',
+   f:[{h:'Date',l:'วันเสาร์',t:'date',d:'เสาร์ที่ต้องส่งคำชี้นำในห้อง LINE',ex:'2026-12-12'},{h:'Sender',l:'ผู้ส่ง',d:'ชื่อเล่นคนที่รับผิดชอบส่ง',ex:'พี่ B'}]},
+
+  /* ---- แผนงาน ---- */
+  {key:'song', sheet:'SongTimeline', g:'plan', ic:'🎼', t:'Timeline เพลง', d:'ทีมแผนงาน · กำหนดการเพลงงานวันเกิด',
+   f:[{h:'Song',l:'เพลง',d:'ชื่อเพลงที่จะเล่นงานวันเกิด 30/5 (1 แถว = 1 milestone)',ex:'เพลงที่ 1'},{h:'Milestone',l:'Milestone',d:'ขั้นตอน เช่น แกะโน้ต / ซ้อมแยกพาร์ต / ซ้อมรวม',ex:'ซ้อมรวม'},{h:'DueDate',l:'กำหนดเสร็จ',t:'date',d:'วันที่ต้องทำ milestone นี้ให้เสร็จ',ex:'2027-03-31'},{h:'Status',l:'สถานะ',t:'select',o:['ยังไม่เริ่ม','กำลังซ้อม','พร้อมแล้ว'],d:'ความคืบหน้า',ex:''},{h:'Notes',l:'หมายเหตุ',t:'textarea',d:'',ex:''}]},
+  {key:'events', sheet:'UpcomingEvents', g:'plan', ic:'📆', t:'Timeline งานล่วงหน้า', d:'ทีมแผนงาน · กำหนดการงานแสดงที่ยืนยันแล้ว',
+   f:[{h:'Event',l:'ชื่องาน',d:'ชื่องานที่ทีมจะไปเล่น/เข้าร่วม',ex:'งานวันเกิด'},{h:'EventDate',l:'วันที่งาน',t:'date',d:'วันจัดงาน',ex:'2027-05-30'},{h:'Status',l:'สถานะ',t:'select',o:['CF แล้ว','รอ CF','ยกเลิก'],d:'ยืนยันแล้วหรือยัง',ex:''},{h:'PrepDeadline',l:'เตรียมให้เสร็จภายใน',t:'date',d:'เดดไลน์เตรียมความพร้อม',ex:'2027-05-15'},{h:'Coordinator',l:'ผู้ประสานงาน',d:'ชื่อเล่นคนประสานงาน',ex:'พริม'},{h:'Details',l:'รายละเอียด',t:'textarea',d:'สถานที่ เวลา เพลงที่เล่น ฯลฯ',ex:''}]},
+  {key:'todo', sheet:'ToDo', g:'plan', ic:'✅', t:'To-Do-List', d:'ทุกทีม · งานที่ต้องติดตาม',
+   f:[{h:'Task',l:'งาน',d:'สิ่งที่ต้องทำ',ex:'ติดต่อฝน ดูแพลน'},{h:'Owner',l:'ผู้รับผิดชอบ',d:'ชื่อเล่น',ex:''},{h:'DueDate',l:'กำหนด',t:'date',d:'เดดไลน์ (ไม่มีเว้นว่างได้)',ex:'2026-12-20'},{h:'Status',l:'สถานะ',t:'select',o:ST3,d:'ความคืบหน้า',ex:''},{h:'Notes',l:'หมายเหตุ',t:'textarea',d:'',ex:''}],
+   seed:[{'งาน':'ติดต่อฝน ดูแพลน','สถานะ':'ยังไม่เริ่ม'}]},
+
+  /* ---- สมาชิก ---- */
+  {key:'roster', sheet:'Roster', g:'people', ic:'👥', t:'ทะเบียน', d:'ทีมทะเบียน · ใครต้องติดตาม',
+   f:[{h:'FullName',l:'ชื่อ-สกุล',d:'ชื่อจริง นามสกุล ของน้อง',ex:'สมใจ ใจดี'},{h:'Nickname',l:'ชื่อเล่น',d:'ชื่อเล่น',ex:'ใจ'},{h:'Section',l:'ทีม/เครื่อง',d:'เครื่องที่เล่น',ex:'ฟลุต'},{h:'Phone',l:'เบอร์โทร',d:'เบอร์โทร พิมพ์ 0 นำหน้าได้เลย',ex:'0812345678'},{h:'Attended',l:'มา (ครั้ง)',t:'number',d:'จำนวนครั้งที่มาซ้อม (ใส่เลขอย่างเดียว) → เว็บคำนวณ % ให้',ex:'8'},{h:'TotalSessions',l:'ทั้งหมด (ครั้ง)',t:'number',d:'จำนวนครั้งที่มีซ้อมทั้งหมดในช่วงเดียวกัน',ex:'10'},{h:'Wellbeing',l:'ตอนนี้เป็นอย่างไร',t:'textarea',d:'ความเป็นอยู่/สถานการณ์ล่าสุดของน้อง',ex:'ช่วงสอบ มาไม่ค่อยได้'},{h:'FollowUp',l:'ต้องติดตาม',t:'check',d:'น้องคนนี้ต้องติดตามเพิ่มเติมไหม (จะขึ้นเตือนหน้าแรก)',ex:''},{h:'Notes',l:'หมายเหตุ',d:'',ex:''}]},
+  {key:'buddy', sheet:'Buddies', g:'people', ic:'🤝', t:'สายบัดดี้', d:'ทีมทะเบียน · ขาดลามาสาย',
+   f:[{h:'SeniorBuddy',l:'พี่บัดดี้',d:'ชื่อเล่นพี่ (1 แถว = 1 คู่)',ex:'พี่ A'},{h:'JuniorBuddy',l:'น้อง',d:'ชื่อเล่นน้อง',ex:'ใจ'},{h:'Status',l:'สถานะ',t:'select',o:['ปัจจุบัน','รอเกลี่ยใหม่'],d:'คู่ปัจจุบัน หรือรอเกลี่ยใหม่ (เดือน 8)',ex:''},{h:'Notes',l:'หมายเหตุ',d:'บันทึกการขาด ลา มาสาย หรือสิ่งที่ติดตาม',ex:''}]},
+  {key:'contacts', sheet:'Contacts', g:'people', ic:'📞', t:'Contact point แต่ละทีม', d:'ทีมทะเบียน · ผู้ติดต่อหลักของแต่ละทีม',
+   f:[{h:'Team',l:'ทีม',d:'ชื่อทีม',ex:'ทีมวารสาร'},{h:'ContactName',l:'ชื่อผู้ติดต่อ',d:'ชื่อเล่นผู้ติดต่อหลัก',ex:''},{h:'Notes',l:'หมายเหตุ',d:'',ex:''}]},
+
+  /* ---- เครื่อง & โน้ต ---- */
+  {key:'gear', sheet:'Instruments', g:'gear', ic:'🥁', t:'Tracking เครื่อง', d:'ทีมโน้ต · เครื่องอยู่กับใคร สภาพเป็นอย่างไร',
+   f:[{h:'AssetID',l:'รหัสเครื่อง',d:'รหัสประจำเครื่อง (ตั้งให้ไม่ซ้ำกัน)',ex:'SN-01'},{h:'Name',l:'ชื่อเครื่อง',d:'ชื่อ/ชนิดเครื่อง',ex:'กลองสแนร์'},{h:'Holder',l:'ผู้ถือ/ผู้ยืม',d:'ตอนนี้อยู่กับใคร (ว่าง = อยู่ที่ศูนย์)',ex:'ใจ'},{h:'Condition',l:'สภาพ',t:'select',o:['ดี','ต้องซ่อม','ส่งซ่อม','หาย'],d:'สภาพเครื่อง',ex:''},{h:'BorrowDate',l:'วันที่ยืม',t:'date',d:'วันที่ยืมออกไป',ex:'2026-12-12'},{h:'ReturnDate',l:'กำหนดคืน',t:'date',d:'วันที่ต้องคืน',ex:'2027-01-09'},{h:'Notes',l:'หมายเหตุ',d:'',ex:''}]},
+  {key:'scores', sheet:'Scores', g:'gear', ic:'🎶', t:'โน้ตแต่ละเพลง', d:'ทีมโน้ต · ลิงก์โน้ตใน Google Drive',
+   f:[{h:'Song',l:'เพลง',d:'ชื่อเพลง (1 แถว = 1 พาร์ต)',ex:'เพลงที่ 1'},{h:'Part',l:'พาร์ต',d:'พาร์ตของโน้ตนี้',ex:'ฟลุต 1'},{h:'DriveLink',l:'ลิงก์ Google Drive',t:'url',d:'ลิงก์ไฟล์โน้ต (ตั้งแชร์ให้ทีมเปิดได้)',ex:'https://drive.google.com/...'},{h:'Notes',l:'หมายเหตุ',d:'',ex:''}]},
+
+  /* ---- อื่น ๆ ---- */
+  {key:'prayer', title:'ผู้นำสวด', sheet:'PrayerSchedule', g:'more', ic:'🙏', t:'ตารางนำสวด', d:'ทุกวันที่ 12 และวันพุธสัปดาห์ที่ 4 ของทุกเดือน · 21:00–21:30 LINE Meeting',
+   f:[{h:'Date',l:'วันที่',t:'date',d:'วันนำสวด: ทุกวันที่ 12 และวันพุธสัปดาห์ที่ 4 ของทุกเดือน (21:00–21:30)',ex:'2026-12-12'},{h:'Round',l:'รอบ',t:'select',o:['วันที่ 12','พุธที่ 4'],d:'รอบไหน',ex:''},{h:'Leader',l:'ผู้นำสวด',d:'ชื่อเล่นผู้นำสวด',ex:''},{h:'Prayer',l:'คำอธิษฐาน',t:'textarea',d:'คำอธิษฐานร่วมของรอบนี้',ex:''},{h:'LineMeetingLink',l:'ลิงก์ LINE Meeting',t:'url',d:'ลิงก์ที่พริมสร้างทุกเดือน',ex:'https://line.me/...'}]},
+  {key:'pattaya', title:'วันที่', sheet:'Pattaya', g:'more', ic:'🏖️', t:'ตารางพัทยา', d:'อัปเดตของแต่ละวีค',
+   f:[{h:'WeekOf',l:'วันที่',t:'date',d:'วันที่ของการอัปเดต (สัปดาห์ละ 1 แถว)',ex:'2026-12-12'},{h:'Update',l:'อัปเดต',t:'textarea',d:'ความคืบหน้าของสัปดาห์นี้',ex:''},{h:'Reporter',l:'ผู้อัปเดต',d:'ชื่อเล่นคนที่อัปเดต',ex:''},{h:'NextSteps',l:'สิ่งที่ต้องทำต่อ',t:'textarea',d:'งานที่ต้องทำในสัปดาห์ถัดไป',ex:''}]},
+];
+
+/* ---------- demo data (ใช้เมื่อยังไม่ได้เชื่อม Sheet) ---------- */
+function demoData(){
+  const sat = iso(nextSat()), sat2 = iso(addDays(nextSat(),7));
+  const D = {
+    agenda:[{'วันเสาร์':sat,'เวลา':'13:00–14:00','รายละเอียด':'ซ้อมรวมเพลงงาน 30/5','ผู้รับผิดชอบ':'พริม'}],
+    game:[{'วันเสาร์':sat,'ประเภท':'เกม + คชน','หัวข้อ/เกม':'เกมจับคู่จังหวะ','ผู้นำกิจกรรม':'ทีมวารสาร'}],
+    pic:[{'วันเสาร์':sat,'ผู้ดูแล':'พี่ A','พาร์ท':'กลองสแนร์','สิ่งที่ซ้อม':'Rudiment พื้นฐาน'}],
+    kchn:[{'วันเสาร์':sat,'ผู้ส่ง':'พี่ B','หัวข้อ/เนื้อหา':'คชน ประจำสัปดาห์','ส่งแล้ว':'FALSE'}],
+    song:[{'เพลง':'เพลงที่ 1','Milestone':'ซ้อมแยกพาร์ต','กำหนดเสร็จ':sat2,'สถานะ':'กำลังซ้อม'}],
+    events:[{'ชื่องาน':'งานวันเกิด','วันที่งาน':new Date().getFullYear()+(new Date().getMonth()>4?1:0)+'-05-30','สถานะ':'รอ CF','ผู้ประสานงาน':'พริม'}],
+    todo:[{'งาน':'ติดต่อฝน ดูแพลน','สถานะ':'ยังไม่เริ่ม'}],
+    roster:[{'ชื่อ-สกุล':'ตัวอย่าง น้องหนึ่ง','ชื่อเล่น':'หนึ่ง','ทีม/เครื่อง':'ฟลุต','มา (ครั้ง)':'8','ทั้งหมด (ครั้ง)':'10','ตอนนี้เป็นอย่างไร':'มาสม่ำเสมอ','ต้องติดตาม':'FALSE'},
+            {'ชื่อ-สกุล':'ตัวอย่าง น้องสอง','ชื่อเล่น':'สอง','ทีม/เครื่อง':'กลอง','มา (ครั้ง)':'3','ทั้งหมด (ครั้ง)':'10','ตอนนี้เป็นอย่างไร':'ช่วงสอบ มาไม่ค่อยได้','ต้องติดตาม':'TRUE'}],
+    buddy:[{'พี่บัดดี้':'พี่ A','น้อง':'หนึ่ง','สถานะ':'รอเกลี่ยใหม่'}],
+    contacts:[{'ทีม':'ทีมวารสาร','ชื่อผู้ติดต่อ':'พี่ C'}],
+    gear:[{'รหัสเครื่อง':'SN-01','ชื่อเครื่อง':'กลองสแนร์','ผู้ถือ/ผู้ยืม':'สอง','สภาพ':'ดี'}],
+    scores:[{'เพลง':'เพลงที่ 1','พาร์ต':'ทุกพาร์ต','ลิงก์ Google Drive':'https://drive.google.com/'}],
+    prayer:[],
+    pattaya:[{'วันที่':sat,'อัปเดต':'(ตัวอย่าง) อัปเดตประจำสัปดาห์'}],
+  };
+  const out={};
+  SECTIONS.forEach(s=>out[s.key]=(D[s.key]||[]).map((r,i)=>({_id:'d'+s.key+i,...r})));
+  return out;
+}
+
+/* ---------- state ---------- */
+const store = {
+  get(k,d){try{const v=localStorage.getItem('kotekitai.'+k);return v==null?d:v}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('kotekitai.'+k,v)}catch(e){}}
+};
+let API = store.get('api', DEFAULT_API_URL);
+let PIN = store.get('pin','');
+let DATA = {};           // key -> rows [{_id, label: value}]
+let SHEET_URL = '';
+let MISSING = [];        // sections whose tab not found
+const byKey = Object.fromEntries(SECTIONS.map(s=>[s.key,s]));
+
+/* ---------- utils ---------- */
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays = (d,n) => {const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today0 = () => {const d=new Date();d.setHours(0,0,0,0);return d};
+function nextSat(){const d=today0();return addDays(d,(6-d.getDay()+7)%7)}
+function parseDate(s){
+  if(!s) return null; s=String(s).trim();
+  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return new Date(+m[1],m[2]-1,+m[3]);
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if(m){let y=+m[3]; if(y>2400)y-=543; return new Date(y,m[2]-1,+m[1]);}
+  return null;
+}
+const normDate = s => {const d=parseDate(s);return d?iso(d):''};
+function fmtDate(s){
+  const d=parseDate(s); if(!d) return esc(s);
+  return d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'2-digit'});
+}
+const truthy = v => ['true','yes','y','1','ใช่','✓','x'].includes(String(v).trim().toLowerCase());
+function prayerDates(n){
+  const out=[]; const t=today0(); let y=t.getFullYear(), m=t.getMonth();
+  while(out.length<n){
+    const d12=new Date(y,m,12);
+    const first=new Date(y,m,1); const wed1=1+((3-first.getDay()+7)%7); const d4=new Date(y,m,wed1+21);
+    [[d12,'วันที่ 12'],[d4,'พุธที่ 4']].sort((a,b)=>a[0]-b[0]).forEach(p=>{if(p[0]>=t&&out.length<n)out.push(p)});
+    m++; if(m>11){m=0;y++;}
+  }
+  return out;
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+const dateField = s => s.f.find(f=>f.t==='date');
+
+/* ---------- API ---------- */
+async function apiGet(){
+  const r = await fetch(API+(API.includes('?')?'&':'?')+'action=all');
+  const j = await r.json(); if(!j.ok) throw new Error(j.error); return j;
+}
+async function apiPost(body){
+  const r = await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,pin:PIN})});
+  const j = await r.json(); if(!j.ok) throw new Error(j.error); return j;
+}
+
+async function load(){
+  document.getElementById('mode').textContent = API ? 'เชื่อม Google Sheet' : 'โหมดตัวอย่าง';
+  document.getElementById('mode').className = 'pill'+(API?'':' demo');
+  if(!API){ if(!Object.keys(DATA).length) DATA=demoData(); MISSING=[]; return; }
+  const j = await apiGet();
+  SHEET_URL = j.url||'';
+  DATA={}; MISSING=[];
+  SECTIONS.forEach(s=>{
+    const tab=j.data[s.sheet];
+    if(!tab){MISSING.push(s.key);DATA[s.key]=[];return;}
+    const hs=tab.headers.map(h=>{h=String(h).trim(); if(h==='ID') return '_id'; const f=s.f.find(f=>f.h===h||f.l===h); return f?f.l:h;});
+    DATA[s.key]=tab.rows.map(r=>{const o={};hs.forEach((h,i)=>{o[h]=r[i]});return o});
+  });
+}
+async function reload(){
+  const app=document.getElementById('app'); app.classList.add('loading');
+  try{await load(); render();}
+  catch(e){toast('โหลดไม่สำเร็จ: '+e.message); render();}
+  finally{app.classList.remove('loading')}
+}
+
+/* ---------- views ---------- */
+function render(){
+  const h=location.hash.replace(/^#\/?/,'');
+  const app=document.getElementById('app');
+  if(h && byKey[h]) app.innerHTML=viewSection(byKey[h]);
+  else app.innerHTML=viewHome();
+  window.scrollTo(0,0);
+  const q=document.getElementById('q'); if(q) q.oninput=()=>filterList(q.value);
+}
+
+function rowsOn(key, dateIso){
+  const s=byKey[key], df=dateField(s); if(!df) return [];
+  return (DATA[key]||[]).filter(r=>normDate(r[df.l])===dateIso);
+}
+function viewHome(){
+  const sat=nextSat(), satIso=iso(sat);
+  const line = (key, fn, emptyTxt) => {
+    const rs=rowsOn(key,satIso);
+    return rs.length ? rs.map(fn).join('<br>') : `<span class="dim">${emptyTxt}</span>`;
+  };
+  const pd=prayerDates(1)[0];
+  const pRow=(DATA.prayer||[]).find(r=>normDate(r['วันที่'])===iso(pd[0]));
+  const follow=(DATA.roster||[]).filter(r=>truthy(r['ต้องติดตาม']));
+  const soon=(DATA.events||[]).filter(r=>{const d=parseDate(r['วันที่งาน']);return d&&d>=today0()&&r['สถานะ']!=='ยกเลิก'})
+     .sort((a,b)=>parseDate(a['วันที่งาน'])-parseDate(b['วันที่งาน']))[0];
+  const missingNote = MISSING.length ? `<div class="helper" style="border-color:var(--gold)">⚠️ ยังไม่มีแท็บใน Sheet ${MISSING.length} หัวข้อ — <a href="#" onclick="openSettings();return false">ไปที่ ⚙ ตั้งค่า แล้วกด "สร้างแท็บใน Sheet"</a></div>`:'';
+
+  let html=`<h1>สวัสดีทีม KOTEKITAI 🎺</h1><p class="sub">รวมทุกตาราง ทุกลิงก์ ไว้ในที่เดียว — ข้อมูลซิงก์กับ Google Sheet</p>${missingNote}
+  <div class="week">
+    <div class="weekhead"><b>เสาร์นี้</b><span>${fmtDate(satIso)}</span></div>
+    <div class="wk"><h4>📋 Agenda</h4><p>${line('agenda',r=>`${r['เวลา']?`<span class="dim">${esc(r['เวลา'])}</span> `:''}${esc(r['รายละเอียด'])}`,'ยังไม่มีวาระ')}</p></div>
+    <div class="wk"><h4>🧑‍🏫 ผู้ดูแลการซ้อมแต่ละพาร์ท</h4><p>${line('pic',r=>`${esc(r['ผู้ดูแล'])} <span class="dim">${esc(r['พาร์ท'])}</span>`,'ยังไม่ได้กำหนด')}</p></div>
+    <div class="wk"><h4>🎲 กิจกรรม · 15:30–15:45</h4><p>${line('game',r=>`${esc(r['หัวข้อ/เกม'])} <span class="dim">${esc(r['ผู้นำกิจกรรม'])}</span>`,'ยังไม่ได้กำหนด')}</p></div>
+    <div class="wk"><h4>📨 ส่งคำชี้นำในห้อง LINE</h4><p>${line('kchn',r=>esc(r['ผู้ส่ง']),'ยังไม่ได้กำหนด')}</p></div>
+    <div class="wk"><h4>🙏 นำสวดครั้งถัดไป · 21:00</h4><p>${fmtDate(iso(pd[0]))} <span class="dim">(${pd[1]})</span><br>${pRow?esc(pRow['ผู้นำสวด'])+(pRow['ลิงก์ LINE Meeting']?` · <a style="color:var(--gold)" target="_blank" href="${esc(pRow['ลิงก์ LINE Meeting'])}">ลิงก์</a>`:' · <span class="dim">รอลิงก์</span>'):'<span class="dim">ยังไม่มีผู้นำสวด</span>'}</p></div>
+    <div class="wk"><h4>👀 น้องที่ต้องติดตาม</h4><p>${follow.length?follow.slice(0,4).map(r=>esc(r['ชื่อเล่น']||r['ชื่อ-สกุล'])).join(', ')+(follow.length>4?` +${follow.length-4}`:''):'<span class="dim">ไม่มี</span>'}</p></div>
+    ${soon?`<div class="wk"><h4>📆 งานถัดไป</h4><p>${esc(soon['ชื่องาน'])}<br><span class="dim">${fmtDate(soon['วันที่งาน'])} · ${esc(soon['สถานะ'])}</span></p></div>`:''}
+  </div>
+  <input class="search" id="q" placeholder="🔍 ค้นหาหัวข้อ เช่น นำสวด, โน้ต, บัดดี้">`;
+  GROUPS.forEach(g=>{
+    const secs=SECTIONS.filter(s=>s.g===g.k);
+    html+=`<h2 data-g>${g.t}</h2><div class="grid">`+secs.map(s=>{
+      const n=(DATA[s.key]||[]).length;
+      const alert = s.key==='roster' && follow.length ? `<span class="cnt alert">ติดตาม ${follow.length}</span>` : `<span class="cnt">${n}</span>`;
+      return `<a class="card" data-s="${esc(s.t+' '+s.d+' '+s.sheet)}" href="#/${s.key}"><div class="ic">${s.ic}</div><div><b>${s.t.includes('\u200b')?s.t.split('\u200b').map(x=>`<span class="nw">${esc(x)}</span>`).join('\u200b'):esc(s.t)}</b><span>${esc(s.d)}</span></div>${alert}</a>`;
+    }).join('')+`</div>`;
+  });
+  return html;
+}
+
+function fieldHtml(f,v){
+  if(v==null||v==='') return '';
+  if(f.t==='date') return fmtDate(v);
+  if(f.t==='url') return `<a href="${esc(v)}" target="_blank" rel="noopener">เปิดลิงก์ ↗</a>`;
+  if(f.t==='check') return truthy(v)?`<span class="chip ${f.l==='ต้องติดตาม'?'bad':'ok'}">✓ ใช่</span>`:'';
+  if(f.t==='select'){
+    const good=['เสร็จแล้ว','พร้อมแล้ว','CF แล้ว','ดี','ปัจจุบัน'], mid=['กำลังทำ','กำลังซ้อม','รอ CF','ต้องซ่อม','ส่งซ่อม','รอเกลี่ยใหม่'];
+    const c=good.includes(v)?'ok':mid.includes(v)?'warn':['หาย','ยกเลิก'].includes(v)?'bad':'';
+    return `<span class="chip ${c}">${esc(v)}</span>`;
+  }
+  return esc(v);
+}
+function sortRows(s,rows){
+  const df=dateField(s); if(!df) return rows;
+  const t=today0();
+  return [...rows].sort((a,b)=>{
+    const da=parseDate(a[df.l]), db=parseDate(b[df.l]);
+    if(!da&&!db) return 0; if(!da) return 1; if(!db) return -1;
+    const pa=da<t, pb=db<t;
+    if(pa!==pb) return pa?1:-1;          // upcoming first, past after
+    return pa ? db-da : da-db;
+  });
+}
+function viewSection(s){
+  let rows=DATA[s.key]||[];
+  rows=sortRows(s,rows);
+  const df=dateField(s), t=today0();
+  let extra='';
+  if(s.key==='roster' && rows.length){
+    const pcts=rows.map(r=>{const a=+r['มา (ครั้ง)'],b=+r['ทั้งหมด (ครั้ง)'];return b>0?a/b:null}).filter(x=>x!=null);
+    const avg=pcts.length?Math.round(pcts.reduce((x,y)=>x+y,0)/pcts.length*100):0;
+    const f=rows.filter(r=>truthy(r['ต้องติดตาม'])).length;
+    extra=`<div class="stats"><div class="stat"><b>${rows.length}</b><span>น้องทั้งหมด</span></div><div class="stat"><b>${avg}%</b><span>มาเฉลี่ย</span></div><div class="stat"><b style="color:var(--bad)">${f}</b><span>ต้องติดตาม</span></div></div>`;
+    rows=[...rows].sort((a,b)=>(truthy(b['ต้องติดตาม'])-truthy(a['ต้องติดตาม'])));
+  }
+  if(s.key==='prayer'){
+    const have=new Set(rows.map(r=>normDate(r['วันที่'])));
+    extra=`<div class="helper">📅 วันนำสวดที่จะถึง (21:00–21:30) — กดวันที่เพื่อเพิ่มลงตาราง
+      <div class="dates">${prayerDates(6).map(([d,l])=>`<button class="${have.has(iso(d))?'has':''}" onclick="openForm('prayer',null,{'วันที่':'${iso(d)}','รอบ':'${l}'})">${fmtDate(iso(d))} · ${l}${have.has(iso(d))?' ✓':''}</button>`).join('')}</div>
+      <div class="note" style="margin-top:6px">🔗 พริมสร้างลิงก์ LINE Meeting ทุกเดือน แล้วใส่ในช่อง "ลิงก์ LINE Meeting"</div></div>`;
+  }
+  const missing = MISSING.includes(s.key) ? `<div class="helper" style="border-color:var(--gold)">⚠️ ยังไม่มีแท็บ "${esc(s.sheet)}" ใน Sheet — ไปที่ ⚙ แล้วกด "สร้างแท็บใน Sheet"</div>`:'';
+  const list = rows.length ? `<div class="list" id="list">`+rows.map(r=>{
+    const titleF=s.f.find(f=>f.l===s.title)||s.f.find(f=>f.t!=='date')||s.f[0];
+    const tv=r[titleF.l]||(s.key==='roster'?r['ชื่อเล่น']:'');
+    const titleHtml=!tv?'(ไม่มีชื่อ)':titleF.t==='date'?fmtDate(tv):esc(tv);
+    const flag=s.key==='roster'&&truthy(r['ต้องติดตาม']);
+    const past=df&&parseDate(r[df.l])&&parseDate(r[df.l])<t;
+    let kv='';
+    if(s.key==='roster'){
+      const a=+r['มา (ครั้ง)'],b=+r['ทั้งหมด (ครั้ง)'];
+      if(b>0){const p=Math.round(a/b*100);kv+=`<dt>มา</dt><dd>${p}% <span class="note">(${a}/${b})</span><div class="bar"><i style="width:${Math.min(100,p)}%;background:${p>=70?'var(--ok)':p>=40?'var(--warn)':'var(--bad)'}"></i></div></dd>`;}
+    }
+    s.f.forEach(f=>{
+      if(f===titleF) return;
+      if(s.key==='roster'&&(f.l==='มา (ครั้ง)'||f.l==='ทั้งหมด (ครั้ง)')) return;
+      const v=fieldHtml(f,r[f.l]); if(v) kv+=`<dt>${esc(f.l)}</dt><dd>${v}</dd>`;
+    });
+    const search=esc(Object.values(r).join(' ').toLowerCase());
+    return `<div class="item${flag?' flag':''}${past?' past':''}" data-s="${search}">
+      <div class="acts"><button title="แก้ไข" onclick="openForm('${s.key}','${esc(r._id)}')">✎</button><button title="ลบ" onclick="delRow('${s.key}','${esc(r._id)}')">🗑</button></div>
+      <h3>${flag?'👀 ':''}${titleHtml}</h3><dl class="kv">${kv}</dl></div>`;
+  }).join('')+`</div>` : `<div class="empty">ยังไม่มีข้อมูล — กด "+ เพิ่ม" เพื่อเริ่ม</div>`;
+  const sheetLink = SHEET_URL ? `<a class="btn" target="_blank" href="${esc(SHEET_URL)}">📄 เปิดใน Google Sheet</a>`:'';
+  return `<a class="back" href="#/">← กลับหน้ารวม</a>
+  <div class="shead"><div class="ic">${s.ic}</div><div><h1>${esc(s.t)}</h1><p class="sub">${esc(s.d)}</p></div></div>
+  ${missing}${extra}
+  <div class="tools"><button class="btn pri" onclick="openForm('${s.key}')">+ เพิ่ม</button>${sheetLink}<input id="q" placeholder="ค้นหาในหัวข้อนี้"></div>
+  ${list}`;
+}
+function filterList(q){
+  q=q.trim().toLowerCase();
+  document.querySelectorAll('[data-s]').forEach(el=>{el.style.display=!q||el.dataset.s.toLowerCase().includes(q)?'':'none'});
+  document.querySelectorAll('h2[data-g]').forEach(h=>{
+    const g=h.nextElementSibling; const any=[...g.children].some(c=>c.style.display!=='none'); h.style.display=g.style.display=any?'':'none';
+  });
+}
+
+/* ---------- form ---------- */
+function openForm(key,id,prefill){
+  const s=byKey[key]; const r=id?(DATA[key]||[]).find(x=>x._id===id):(prefill||{});
+  const inp=f=>{
+    const v=r?.[f.l]??'', n=`name="${esc(f.l)}"`;
+    if(f.t==='textarea') return `<textarea ${n}>${esc(v)}</textarea>`;
+    if(f.t==='select') return `<select ${n}><option value=""></option>${f.o.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}${v&&!f.o.includes(v)?`<option selected>${esc(v)}</option>`:''}</select>`;
+    if(f.t==='date') return `<input type="date" ${n} value="${esc(normDate(v))}">`;
+    if(f.t==='number') return `<input type="number" min="0" inputmode="numeric" ${n} value="${esc(v)}">`;
+    if(f.t==='url') return `<input type="url" placeholder="https://" ${n} value="${esc(v)}">`;
+    return `<input ${n} placeholder="${esc(f.ex||'')}" value="${esc(v)}">`;
+  };
+  document.getElementById('msheet').innerHTML=`<h3>${s.ic} ${id?'แก้ไข':'เพิ่ม'} · ${esc(s.t)}</h3>
+   <form id="frm">${s.f.map(f=>f.t==='check'
+      ?`<div class="f chk"><label><input type="checkbox" name="${esc(f.l)}" ${truthy(r?.[f.l])?'checked':''}> ${esc(f.l)}</label></div>`
+      :`<div class="f"><label>${esc(f.l)}</label>${inp(f)}</div>`).join('')}
+   <div class="mact"><button type="button" class="btn" onclick="closeModal()">ยกเลิก</button><button class="btn pri" id="sv">บันทึก</button></div></form>`;
+  document.getElementById('modal').classList.add('on');
+  document.getElementById('frm').onsubmit=async e=>{
+    e.preventDefault();
+    const fd=e.target, data={};
+    s.f.forEach(f=>{const el=fd.elements[f.l]; data[f.l]=f.t==='check'?(el.checked?'TRUE':'FALSE'):el.value.trim();});
+    const btn=document.getElementById('sv'); btn.disabled=true; btn.textContent='กำลังบันทึก…';
+    try{
+      if(!API){
+        if(id) Object.assign(r,data); else (DATA[key]=DATA[key]||[]).push({_id:'d'+Date.now(),...data});
+        toast('บันทึกแล้ว (โหมดตัวอย่าง — ยังไม่ได้เชื่อม Sheet)');
+      }else{
+        const out=data; // คอลัมน์ใน Sheet ใช้ชื่อไทย (f.l)
+        if(id) await apiPost({action:'update',sheet:s.sheet,id,data:out});
+        else await apiPost({action:'add',sheet:s.sheet,data:out});
+        await load(); toast('บันทึกลง Google Sheet แล้ว ✓');
+      }
+      closeModal(); render();
+    }catch(err){toast('บันทึกไม่สำเร็จ: '+err.message); btn.disabled=false; btn.textContent='บันทึก';}
+  };
+}
+async function delRow(key,id){
+  const s=byKey[key];
+  if(!confirm('ลบรายการนี้ใช่ไหม? (ลบจาก Google Sheet ด้วย)')) return;
+  try{
+    if(!API) DATA[key]=DATA[key].filter(r=>r._id!==id);
+    else {await apiPost({action:'delete',sheet:s.sheet,id}); await load();}
+    toast('ลบแล้ว'); render();
+  }catch(e){toast('ลบไม่สำเร็จ: '+e.message)}
+}
+function closeModal(){document.getElementById('modal').classList.remove('on')}
+
+/* ---------- guide (แท็บ _Guide) ---------- */
+function howToFill(f){
+  if(f.t==='date') return 'วันที่ รูปแบบ ปี-เดือน-วัน (ค.ศ.) หรือ วัน/เดือน/ปี';
+  if(f.t==='select') return 'เลือกจาก dropdown: '+f.o.join(' / ');
+  if(f.t==='check') return 'เลือก TRUE (ใช่) หรือ FALSE (ไม่ใช่)';
+  if(f.t==='number') return 'ตัวเลขเท่านั้น';
+  if(f.t==='url') return 'ลิงก์เต็ม ขึ้นต้นด้วย https://';
+  if(f.t==='textarea') return 'ข้อความยาว ขึ้นบรรทัดใหม่ในช่องได้ (Ctrl/⌘+Enter)';
+  return 'ข้อความสั้น';
+}
+function guideRows(){
+  const rows=[];
+  SECTIONS.forEach(s=>s.f.forEach((f,i)=>rows.push([i?'':s.sheet, i?'':s.t+' — '+s.d, f.l, f.d||'', howToFill(f), f.ex||''])));
+  return rows;
+}
+
+/* ---------- settings ---------- */
+function openSettings(){
+  document.getElementById('msheet').innerHTML=`<h3>⚙ ตั้งค่าการเชื่อม Google Sheet</h3>
+   <div class="f"><label>Apps Script Web App URL (ลงท้ายด้วย /exec)</label><input id="sUrl" value="${esc(API)}" placeholder="https://script.google.com/macros/s/…/exec"></div>
+   <div class="f"><label>PIN สำหรับแก้ไข (ถ้าตั้งไว้ใน Code.gs)</label><input id="sPin" type="password" value="${esc(PIN)}"></div>
+   <p class="note">ค่าเหล่านี้เก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ถ้าอยากให้ทุกคนใช้ได้ทันทีไม่ต้องตั้งเอง ให้ใส่ URL ไว้ใน DEFAULT_API_URL ในไฟล์ index.html</p>
+   <div class="mact" style="justify-content:space-between;flex-wrap:wrap">
+     <button class="btn" onclick="setupSheet()">🛠 สร้างแท็บใน Sheet</button>
+     <span><button class="btn" onclick="closeModal()">ปิด</button> <button class="btn pri" onclick="saveSettings()">บันทึก & เชื่อมต่อ</button></span>
+   </div>`;
+  document.getElementById('modal').classList.add('on');
+}
+async function saveSettings(){
+  API=document.getElementById('sUrl').value.trim(); PIN=document.getElementById('sPin').value.trim();
+  store.set('api',API); store.set('pin',PIN); DATA={}; closeModal(); await reload();
+  if(API) toast(MISSING.length?`เชื่อมแล้ว — ยังขาด ${MISSING.length} แท็บ กด "สร้างแท็บใน Sheet"`:'เชื่อม Google Sheet สำเร็จ ✓');
+}
+async function setupSheet(){
+  const url=document.getElementById('sUrl').value.trim();
+  if(!url){toast('ใส่ URL ก่อนนะ');return}
+  API=url; PIN=document.getElementById('sPin').value.trim(); store.set('api',API); store.set('pin',PIN);
+  try{
+    await apiPost({action:'setup',sections:SECTIONS.map(s=>({sheet:s.sheet,title:s.t,intro:s.d,headers:s.f.map(f=>f.l),seed:s.seed||[],lists:s.f.map(f=>f.t==='select'?f.o:f.t==='check'?['TRUE','FALSE']:null)})),guide:guideRows()});
+    toast('สร้าง/ตรวจแท็บครบแล้ว ✓'); closeModal(); DATA={}; await reload();
+  }catch(e){toast('ไม่สำเร็จ: '+e.message)}
+}
+
+window.addEventListener('hashchange',render);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+reload();
+</script>
+</body>
+</html>
